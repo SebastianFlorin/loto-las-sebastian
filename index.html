@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loto Schema & Las Vegas Studio (RO + UK)</title>
+  <style>
+    :root {
+      --bg-primary: #0a0f1e;
+      --bg-secondary: #111936;
+      --bg-card: #162144;
+      --bg-elevated: #1e2c59;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.22);
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --gold: #fbbf24;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* TOP BAR */
+    .top-header {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      z-index: 40;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #fbbf24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ROUND THEME BUTTON & DROPDOWN */
+    .theme-wrapper {
+      position: relative;
+    }
+
+    .theme-round-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-round-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .theme-dropdown {
+      position: absolute;
+      right: 0;
+      top: 50px;
+      width: 265px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 0.9rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .theme-dropdown.open {
+      display: flex;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .theme-option:hover {
+      background: var(--bg-elevated);
+    }
+
+    .theme-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* NAVIGATION TABS */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-secondary);
+      padding: 0.6rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-tab {
+      flex: 1 1 155px;
+      padding: 0.68rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background: var(--bg-elevated);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      color: #ffffff;
+      border-color: #60a5fa;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    }
+
+    .nav-tab.vegas-tab.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: #fbbf24;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 0.56rem 0.88rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 48%, #b45309 100%);
+      border: 1.5px solid #fef08a;
+      color: #111827;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border-color: #86efac;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 0.36rem 0.65rem;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    /* MODULAR DRAGGABLE WINDOWS */
+    .modular-window {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .modular-window.hidden-window {
+      display: none !important;
+    }
+
+    .modular-window.is-dragged {
+      z-index: 95;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75);
+      border-color: var(--gold);
+    }
+
+    .window-header {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 18px 18px 0 0;
+    }
+
+    .window-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .win-close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .win-close-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .window-body {
+      padding: 1rem;
+    }
+
+    /* =========================================================================
+       EXACT LAS VEGAS LOTTO JACKPOT MACHINE CHASSIS (MATCHING MOCKUP)
+       ========================================================================= */
+    .vegas-chassis {
+      background: linear-gradient(180deg, #101b36 0%, #0b1326 55%, #070d1b 100%);
+      border: 3px solid #2b3f6b;
+      border-radius: 24px;
+      padding: 1.15rem;
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.14),
+        inset 0 -10px 28px rgba(0, 0, 0, 0.85),
+        0 18px 45px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      position: relative;
+    }
+
+    /* TOP GLOWING GOLD MARQUEE BANNER */
+    .vegas-marquee {
+      background: linear-gradient(180deg, #2b1d07 0%, #1a1104 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      box-shadow:
+        0 0 22px rgba(245, 158, 11, 0.35),
+        inset 0 0 18px rgba(251, 191, 36, 0.22);
+    }
+
+    .marquee-ornaments {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .marquee-title {
+      font-size: clamp(0.86rem, 2.2vw, 1.32rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fde68a;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+
+    .vegas-bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #fef08a;
+      box-shadow: 0 0 10px #fbbf24;
+      animation: bulbBlink 0.95s infinite alternate;
+    }
+
+    .vegas-bulb:nth-child(2) {
+      background: #34d399;
+      box-shadow: 0 0 10px #10b981;
+      animation-delay: 0.3s;
+    }
+
+    .vegas-bulb:nth-child(3) {
+      background: #f87171;
+      box-shadow: 0 0 10px #ef4444;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes bulbBlink {
+      from { opacity: 0.38; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1.18); }
+    }
+
+    /* PILL MODE BAR DIRECTLY BELOW MARQUEE */
+    .vegas-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      border-radius: 9999px;
+      padding: 0.42rem 0.65rem;
+    }
+
+    .vegas-pill-btn {
+      padding: 0.46rem 0.88rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .vegas-pill-btn:hover {
+      border-color: #fbbf24;
+      color: #ffffff;
+    }
+
+    .vegas-pill-btn.active {
+      background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+      color: #111827;
+      border-color: #fef08a;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.55);
+    }
+
+    /* COMPACT GAME & AUTO-COIN BAR */
+    .vegas-sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0 0.25rem;
+    }
+
+    .vegas-select-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1 1 320px;
+    }
+
+    .form-select, .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.56rem 0.78rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #070c1a;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    /* MAIN STAGE: LEFT GOLD-BEVELED REEL WINDOW + RIGHT HARDWARE HOUSING */
+    .vegas-main-stage {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.95rem;
+    }
+
+    /* THICK METALLIC GOLD-BEVELED REEL WINDOW */
+    .gold-bezel-outer {
+      flex: 1 1 600px;
+      background: linear-gradient(145deg, #fde68a 0%, #d97706 25%, #78350f 50%, #f59e0b 75%, #fef08a 100%);
+      padding: 8px;
+      border-radius: 22px;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.8),
+        0 0 22px rgba(245, 158, 11, 0.25);
+      display: flex;
+    }
+
+    .reels-frame {
+      --reel-count: 6;
+      width: 100%;
+      min-height: 225px;
+      background: #040711;
+      border: 3px solid #451a03;
+      border-radius: 15px;
+      padding: 8px;
+      display: grid !important;
+      grid-template-columns: repeat(var(--reel-count), minmax(0, 1fr));
+      gap: 5px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.95);
+    }
+
+    /* LEFT & RIGHT GOLD TRIANGLE PAYLINE POINTERS */
+    .payline-triangle-left,
+    .payline-triangle-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .payline-triangle-left {
+      left: 2px;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-left: 13px solid #fbbf24;
+      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+    }
+
+    .payline-triangle-right {
+      right: 2px;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      border-right: 13px solid #fbbf24;
+      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+    }
+
+    .reels-center-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.65), rgba(251, 191, 36, 0.18), rgba(251, 191, 36, 0.65));
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* INDIVIDUAL 3D CYLINDRICAL VERTICAL REEL */
+    .reel-drum {
+      min-width: 0;
+      width: 100%;
+      height: 210px;
+      border-radius: 10px;
+      background: linear-gradient(
+        180deg,
+        #03060f 0%,
+        #0d1730 16%,
+        #18274d 50%,
+        #0d1730 84%,
+        #03060f 100%
+      );
+      border-left: 2px solid #b45309;
+      border-right: 2px solid #f59e0b;
+      box-shadow:
+        inset 0 22px 22px -10px rgba(0, 0, 0, 0.95),
+        inset 0 -22px 22px -10px rgba(0, 0, 0, 0.95);
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    @media (min-width: 680px) {
+      .reel-drum {
+        height: 230px;
+        padding: 10px 6px;
+      }
+    }
+
+    .reel-drum.bonus-drum {
+      background: linear-gradient(
+        180deg,
+        #090704 0%,
+        #1f1708 18%,
+        #33250c 50%,
+        #1f1708 82%,
+        #090704 100%
+      );
+      border-left-color: #f59e0b;
+      border-right-color: #fde68a;
+    }
+
+    .reel-drum.spinning {
+      animation: reelSpinBlur 0.09s infinite alternate;
+    }
+
+    @keyframes reelSpinBlur {
+      from { transform: translateY(-3px); filter: brightness(1.15); }
+      to { transform: translateY(3px); filter: brightness(0.95); }
+    }
+
+    /* TOP HALF: GLOWING NEON-BORDERED FRUIT / GEM ICON BOX */
+    .neon-icon-box {
+      width: 86%;
+      max-width: 78px;
+      height: 44%;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, rgba(30, 41, 59, 0.85), rgba(9, 13, 28, 0.95));
+      border: 2px solid var(--neon-border, #fbbf24);
+      box-shadow:
+        0 0 12px var(--neon-glow, rgba(251, 191, 36, 0.45)),
+        inset 0 0 10px var(--neon-glow, rgba(251, 191, 36, 0.25));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .casino-symbol {
+      font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+      line-height: 1;
+      filter: drop-shadow(0 0 8px var(--neon-glow, rgba(255, 255, 255, 0.45)));
+    }
+
+    /* BOTTOM HALF: CRISP BOLD WHITE LOTTERY NUMBER */
+    .reel-bottom-half {
+      width: 100%;
+      height: 48%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .reel-number {
+      font-size: clamp(1.55rem, 3.6vw, 2.45rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
+      letter-spacing: -0.02em;
+    }
+
+    /* GOLDEN STAR BADGE FOR LAST 2 REELS ON 7-NUMBER EUROMILLIONS MODE */
+    .lucky-star-badge {
+      position: relative;
+      width: clamp(50px, 7.5vw, 72px);
+      height: clamp(50px, 7.5vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.35), rgba(180, 83, 9, 0.15));
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.45), inset 0 0 10px rgba(251, 191, 36, 0.3);
+    }
+
+    .lucky-star-badge::before {
+      content: "★";
+      position: absolute;
+      font-size: clamp(2.8rem, 5.5vw, 4.1rem);
+      color: rgba(251, 191, 36, 0.28);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .lucky-star-badge .reel-number {
+      color: #fef08a;
+      position: relative;
+      z-index: 2;
+      font-size: clamp(1.25rem, 2.8vw, 1.9rem);
+    }
+
+    .lucky-star-pill {
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #fbbf24, #b45309);
+      color: #111827;
+      font-size: clamp(0.42rem, 0.85vw, 0.54rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* RIGHT SIDE HARDWARE HOUSING: COIN SLOT + COINS COUNTER + RED BALL LEVER */
+    .vegas-right-hardware {
+      flex: 0 1 190px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #16223f 0%, #0c1326 100%);
+      border: 2px solid #334875;
+      border-radius: 20px;
+      padding: 0.85rem 0.75rem;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 0.65rem;
+    }
+
+    .coin-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .hw-label-top {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-align: center;
+      color: #cbd5e1;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+    }
+
+    .coin-slot-bezel {
+      width: 54px;
+      height: 78px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #334155, #0f172a);
+      border: 2px solid #64748b;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .coin-slot-bezel.coin-inserted {
+      border-color: #10b981;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55), inset 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .green-glow-slit {
+      width: 9px;
+      height: 46px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #6ee7b7, #10b981, #047857);
+      box-shadow: 0 0 14px #10b981, 0 0 4px #ffffff;
+    }
+
+    .animated-coin {
+      position: absolute;
+      top: -20px;
+      font-size: 1.4rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .animated-coin.drop {
+      animation: coinDropAnim 0.48s ease-in forwards;
+    }
+
+    @keyframes coinDropAnim {
+      0% { top: -24px; opacity: 1; transform: scale(1.15); }
+      70% { top: 20px; opacity: 1; transform: scale(0.95); }
+      100% { top: 32px; opacity: 0; transform: scale(0.55); }
+    }
+
+    .coins-digital-badge {
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: #041f17;
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    /* LEVER COLUMN */
+    .lever-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .lever-housing {
+      width: 54px;
+      height: 118px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #070b16, #18233c);
+      border: 2px solid #475569;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .lever-housing.ready {
+      border-color: #ef4444;
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.4), inset 0 4px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .lever-slot-groove {
+      width: 10px;
+      height: 82px;
+      margin-top: 18px;
+      border-radius: 9999px;
+      background: #02040a;
+      border: 1px solid #334155;
+    }
+
+    .lever-arm {
+      width: 9px;
+      height: 64px;
+      background: linear-gradient(90deg, #64748b, #f8fafc, #475569);
+      border-radius: 6px;
+      position: absolute;
+      bottom: 22px;
+      transform-origin: bottom center;
+      transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .lever-red-ball {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #fecaca 0%, #ef4444 45%, #991b1b 85%, #450a0a 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.75), 0 0 12px rgba(239, 68, 68, 0.5);
+      position: absolute;
+      top: -16px;
+      left: -11.5px;
+    }
+
+    .lever-housing.pulled .lever-arm {
+      transform: scaleY(0.34) translateY(38px);
+    }
+
+    /* ACTION ROW BELOW REELS */
+    .vegas-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .spin-hero-btn {
+      padding: 0.72rem 1.45rem;
+      font-size: 0.94rem;
+      border-radius: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* SLEEK BOTTOM TELEMETRY BAR */
+    .vegas-bottom-telemetry {
+      background: rgba(5, 9, 20, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
+      padding: 0.55rem 0.9rem;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+    }
+
+    /* STATS & SCHEMA GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .stat-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+
+    .stat-tile-label {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .stat-tile-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 0.15rem;
+    }
+
+    .schema-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .num-chip {
+      padding: 0.28rem 0.62rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* LOTTERY CARDS & BALLS */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .game-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.65rem;
+    }
+
+    .variant-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .balls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .lotto-ball {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+      border: 2px solid transparent;
+      user-select: none;
+      transition: transform 0.12s;
+    }
+
+    .lotto-ball:hover {
+      transform: scale(1.08);
+    }
+
+    .lotto-ball.bonus-ball {
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b);
+      color: #451a03;
+    }
+
+    .lotto-ball.checked {
+      background: radial-gradient(circle at 30% 30%, #6ee7b7, #059669);
+      color: #ffffff;
+      border-color: #a7f3d0;
+    }
+
+    .balls-divider {
+      width: 2px;
+      height: 26px;
+      background: var(--border-color);
+      margin: 0 0.2rem;
+    }
+
+    .math-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+    }
+
+    .metric-pill {
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .metric-pill.optimal {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    /* BIRTHDAYS LIST */
+    .person-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    /* HOT & COLD BARS */
+    .hot-cold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .hc-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 0.9rem;
+    }
+
+    .hc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .hc-chip {
+      padding: 0.35rem 0.65rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hc-chip.hot {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .hc-chip.cold {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #bae6fd;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    .guide-list li {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .guide-list li strong {
+      color: var(--gold);
+    }
+
+    /* TOAST MESSAGE */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="brand-box">
+        <div class="brand-icon">🎰</div>
+        <div>
+          <div class="brand-title">Loto Schema & Las Vegas Studio (RO + UK)</div>
+          <div class="brand-sub">Motor Zile 4 Aug 2004 • Slot Machine Cazino • Date Naștere • Statistici Hot/Cold</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn" id="soundToggleBtn" title="Activează sau oprește sunetul">
+          🔊 Sunet ON
+        </button>
+        <button type="button" class="btn btn-primary" id="openGuideBtn">
+          📖 Ghid (1-10)
+        </button>
+        <button type="button" class="btn" id="openSettingsBtn">
+          ⚙️ Setări & Ferestre
+        </button>
+        <button type="button" class="btn btn-gold" id="copyNotionAllBtn">
+          📋 Copiază Notion
+        </button>
+
+        <!-- DISCRETE ROUND THEME BUTTON -->
+        <div class="theme-wrapper">
+          <button type="button" class="theme-round-btn" id="themeMenuBtn" title="Schimbă culoarea fundalului">
+            🎨
+          </button>
+          <div class="theme-dropdown" id="themeDropdown">
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--gold);">Alege Tema Fundalului</div>
+            <button type="button" class="theme-option" data-theme="indigo">
+              <span>Bleumarin Indigo (Implicit)</span>
+              <span class="theme-swatch" style="background: #0a0f1e;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="royal">
+              <span>Albastru Regal</span>
+              <span class="theme-swatch" style="background: #0c1938;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="oled">
+              <span>Pure Dark OLED</span>
+              <span class="theme-swatch" style="background: #050505;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="emerald">
+              <span>Verde Smarald Cazino</span>
+              <span class="theme-swatch" style="background: #061c17;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="bordeaux">
+              <span>Vișiniu Bordeaux</span>
+              <span class="theme-swatch" style="background: #1f0912;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="carbon">
+              <span>Gri Carbon</span>
+              <span class="theme-swatch" style="background: #14171d;"></span>
+            </button>
+            <button type="button" class="theme-option" data-theme="light">
+              <span>Alb Clasic (Light)</span>
+              <span class="theme-swatch" style="background: #f1f5f9;"></span>
+            </button>
+            <div style="border-top: 1px solid var(--border-color); padding-top: 0.5rem; margin-top: 0.15rem;">
+              <label class="field-label" for="customBgPicker">Orice culoare vrei tu:</label>
+              <input type="color" id="customBgPicker" value="#0a0f1e" style="width: 100%; height: 34px; border: none; border-radius: 8px; cursor: pointer;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SEPARATED INTERFACES NAVIGATION -->
+    <nav class="main-nav" aria-label="Interfețe principale">
+      <button type="button" class="nav-tab vegas-tab active" data-view="vegas">
+        🎰 Las Vegas Machine
+      </button>
+      <button type="button" class="nav-tab" data-view="uk">
+        🇬🇧 Loterii Anglia (UK)
+      </button>
+      <button type="button" class="nav-tab" data-view="ro">
+        🇷🇴 Loterii România (RO)
+      </button>
+      <button type="button" class="nav-tab" data-view="stats">
+        📊 Istoric & Hot/Cold
+      </button>
+      <button type="button" class="nav-tab" data-view="saved">
+        ⭐ Bilete Salvate (<span id="savedCountBadge">0</span>)
+      </button>
+      <button type="button" class="nav-tab" data-view="all">
+        🌍 Toate Panourile
+      </button>
+    </nav>
+
+    <!-- WINDOW 1: LAS VEGAS LOTTO JACKPOT MACHINE -->
+    <section class="modular-window" id="win-vegas" data-win-title="🎰 Las Vegas Lotto Jackpot Machine">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle" title="Trage pentru a muta fereastra">⋮⋮ Mută</span>
+          <span>🎰 Las Vegas Lotto Jackpot Machine</span>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn" title="Închide fereastra">✕</button>
+        </div>
+      </div>
+
+      <div class="window-body" style="padding: 0.85rem;">
+        <div class="vegas-chassis">
+          <!-- TOP GLOWING GOLD MARQUEE -->
+          <div class="vegas-marquee">
+            <div class="marquee-ornaments">
+              <span>⭐</span>
+              <span class="vegas-bulb"></span>
+              <span class="vegas-bulb"></span>
+            </div>
+            <div class="marquee-title">★ LAS VEGAS LOTTO JACKPOT MACHINE ★</div>
+            <div class="marquee-ornaments">
+              <span class="vegas-bulb"></span>
+              <span class="vegas-bulb"></span>
+              <span>⭐</span>
+            </div>
+          </div>
+
+          <!-- PILL MODE TABS -->
+          <div class="vegas-pill-bar">
+            <button type="button" class="vegas-pill-btn active" id="vegasMode6Btn">6 NUMERE (UK / RO)</button>
+            <button type="button" class="vegas-pill-btn" id="vegasMode7Btn">7 NUMERE (EUROMILLIONS)</button>
+            <button type="button" class="vegas-pill-btn" data-vegas-src="schema">SCHEMA 4 AUG 2004</button>
+            <button type="button" class="vegas-pill-btn" data-vegas-src="birthdays">DATE NAȘTERE</button>
+            <button type="button" class="vegas-pill-btn" data-vegas-src="hot">HOT &amp; COLD STATS</button>
+          </div>
+
+          <!-- COMPACT GAME SELECTOR & AUTO-COIN -->
+          <div class="vegas-sub-controls">
+            <div class="vegas-select-group">
+              <select id="vegasGameSelect" class="form-select" style="flex: 1 1 220px;"></select>
+              <select id="vegasSourceSelect" class="form-select" style="flex: 1 1 220px;">
+                <option value="mix">⚡ Mix Suprem (2004 + Naștere + Hot)</option>
+                <option value="schema">📅 Schema 4 Aug 2004</option>
+                <option value="birthdays">🎂 Date Naștere Apropiați</option>
+                <option value="hot">🔥 Hot &amp; Cold Stats</option>
+                <option value="random">🎲 Aleatoriu Pur Loterie</option>
+              </select>
+            </div>
+            <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; color: #fde68a; cursor: pointer;">
+              <input type="checkbox" id="vegasAutoCoinChk" checked style="width: 17px; height: 17px; accent-color: #fbbf24; cursor: pointer;" />
+              Auto-Fisă activă
+            </label>
+          </div>
+
+          <!-- MAIN MACHINE STAGE: GOLD-BEVELED REELS + RIGHT COIN/LEVER HOUSING -->
+          <div class="vegas-main-stage">
+            <div class="gold-bezel-outer">
+              <div class="reels-frame" id="vegasReelsFrame"></div>
+            </div>
+
+            <div class="vegas-right-hardware">
+              <!-- COIN SLOT & COUNTER -->
+              <div class="coin-column">
+                <div class="hw-label-top">INSERT COIN<br />BAGĂ FISA</div>
+                <button type="button" class="coin-slot-bezel coin-inserted" id="vegasCoinSlot" title="Apasă pentru a introduce o fisă metalică">
+                  <span class="animated-coin" id="vegasAnimatedCoin">🪙</span>
+                  <span class="green-glow-slit"></span>
+                </button>
+                <div class="coins-digital-badge" id="vegasCreditsLabel">FISE: 1</div>
+                <div style="font-size: 1.15rem; opacity: 0.85;" title="Fantă monede">🪙</div>
+              </div>
+
+              <!-- RED BALL LEVER -->
+              <div class="lever-column">
+                <div class="lever-housing ready" id="vegasLeverTrack" title="Trage de manetă">
+                  <div class="lever-slot-groove"></div>
+                  <div class="lever-arm">
+                    <div class="lever-red-ball"></div>
+                  </div>
+                </div>
+                <div class="hw-label-top" style="color: #fca5a5;">PULL LEVER<br />TRAGE MANETA</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS ROW -->
+          <div class="vegas-action-bar">
+            <button type="button" class="btn btn-gold spin-hero-btn" id="vegasSpinBtn">
+              🎰 ÎNVÂRTE / SPIN REELS
+            </button>
+            <button type="button" class="btn" id="vegasCopyBtn">📋 Copiază</button>
+            <button type="button" class="btn btn-whatsapp" id="vegasWhatsappBtn">💬 WhatsApp</button>
+            <button type="button" class="btn" id="vegasShareBtn">📤 Distribuie</button>
+            <button type="button" class="btn btn-primary" id="vegasSaveBtn">⭐ Salvează Bilet</button>
+          </div>
+
+          <!-- BOTTOM TELEMETRY BAR -->
+          <div class="vegas-bottom-telemetry" id="vegasStatusBanner">
+            🎰 APARAT PREGĂTIT • APASĂ PE „ÎNVÂRTE / SPIN REELS” SAU TRAGE MANETA ROȘIE
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 2: DYNAMIC DATE SCHEMA ENGINE (AUG 4, 2004 -> TODAY/FUTURE) -->
+    <section class="modular-window" id="win-schema" data-win-title="📅 Motorul Dinamic de Calcul Zile & Schemă">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle">⋮⋮ Mută</span>
+          <span>📅 Motorul Dinamic de Calcul Zile (4 August 2004 → Data Țintă)</span>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem;">
+          <div style="min-width: 185px;">
+            <label class="field-label" for="endDateInput">Data țintă (Azi sau în viitor):</label>
+            <input type="date" id="endDateInput" class="form-input" />
+          </div>
+          <button type="button" class="btn btn-primary" id="btnTodayLive">⚡ Upgrade la Azi (Live)</button>
+          <button type="button" class="btn" id="btnPlus1Day">+1 Zi</button>
+          <button type="button" class="btn" id="btnPlus7Days">+7 Zile</button>
+          <button type="button" class="btn btn-gold" id="btnNextDraw">🎯 Următoarea Extragere</button>
+        </div>
+
+        <div class="stats-grid" id="schemaStatsGrid"></div>
+
+        <div style="margin-top: 0.85rem;">
+          <div class="field-label">Cifrele active extrase automat din schemă pentru combinațiile Loto:</div>
+          <div class="schema-chips" id="schemaChipsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 3: LOVED ONES BIRTHDAYS MODULE -->
+    <section class="modular-window" id="win-birthdays" data-win-title="🎂 Datele de Naștere ale Apropiaților">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle">⋮⋮ Mută</span>
+          <span>🎂 Datele de Naștere ale Apropiaților</span>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 0.7rem;">
+          <div style="flex: 1 1 180px;">
+            <label class="field-label" for="personNameInput">Nume / Poreclă (ex: Mama, Eu, Alex):</label>
+            <input type="text" id="personNameInput" class="form-input" placeholder="Ex: Maria" />
+          </div>
+          <div style="flex: 1 1 170px;">
+            <label class="field-label" for="personDateInput">Data nașterii:</label>
+            <input type="date" id="personDateInput" class="form-input" />
+          </div>
+          <button type="button" class="btn btn-primary" id="addPersonBtn">➕ Adaugă Persoană</button>
+        </div>
+
+        <div id="birthdaysListContainer" style="display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.9rem;"></div>
+      </div>
+    </section>
+
+    <!-- WINDOW 4: LOTTERY GAMES GENERATOR (UK / RO / BOTH) -->
+    <section class="modular-window" id="win-games" data-win-title="🎱 Variante Loto (Anglia & România)">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle">⋮⋮ Mută</span>
+          <span id="gamesWindowTitle">🎱 Variante Loto Generate</span>
+        </div>
+        <div class="window-controls">
+          <select id="globalStrategySelect" class="form-select" style="width: auto; padding: 0.36rem 0.65rem; font-size: 0.78rem;">
+            <option value="mix">⚡ Mix Suprem (Zile 2004 + Naștere + Hot)</option>
+            <option value="schema">📅 Doar Schema Zilelor (2004)</option>
+            <option value="birthdays">🎂 Doar Date Naștere Apropiați</option>
+            <option value="hot">🔥 Numere Fierbinți (Hot)</option>
+            <option value="cold">❄️ Numere Reci / Întârziate (Cold)</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-primary" id="regenerateAllGamesBtn">🔄 Regenerează Tot</button>
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div class="games-grid" id="gamesGridContainer"></div>
+      </div>
+    </section>
+
+    <!-- WINDOW 5: HOT/COLD STATISTICS & REAL-TIME HISTORY IMPORT -->
+    <section class="modular-window" id="win-stats" data-win-title="📊 Statistici Hot/Cold & Istoric Extrageri">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle">⋮⋮ Mută</span>
+          <span>📊 Statistici Hot / Cold & Actualizare Istoric Extrageri</span>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem;">
+          <div style="flex: 1 1 240px;">
+            <label class="field-label" for="statsGameSelect">Selectează loteria pentru analiză statistică:</label>
+            <select id="statsGameSelect" class="form-select"></select>
+          </div>
+          <button type="button" class="btn btn-gold" id="simulateLiveFetchBtn">🌐 Sincronizează Ultimele Extrageri Oficiale</button>
+        </div>
+
+        <div class="hot-cold-grid" id="hotColdDisplay"></div>
+
+        <div style="margin-top: 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.9rem;">
+          <label class="field-label" for="importDrawsTextarea">
+            📥 Importă / Lipește extrageri noi (câte o extragere pe rând, ex: <code>4, 12, 19, 27, 38, 45</code>):
+          </label>
+          <textarea id="importDrawsTextarea" class="form-textarea" rows="3" placeholder="Lipește aici numerele extrase oficial pentru a actualiza instant clasamentul Hot & Cold..."></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.6rem;">
+            <button type="button" class="btn btn-primary" id="importDrawsBtn">➕ Adaugă în Baza Statistică</button>
+            <button type="button" class="btn" id="clearCustomDrawsBtn">🗑️ Resetează Istoricul Adăugat</button>
+          </div>
+          <div id="recentDrawsList" style="margin-top: 0.85rem; font-size: 0.8rem; color: var(--text-secondary);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINDOW 6: SAVED TICKETS -->
+    <section class="modular-window" id="win-saved" data-win-title="⭐ Biletele Mele Salvate">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span class="drag-handle">⋮⋮ Mută</span>
+          <span>⭐ Biletele Mele Salvate</span>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="btn btn-sm btn-danger" id="clearSavedTicketsBtn">🗑️ Șterge Tot</button>
+          <button type="button" class="btn btn-sm reset-pos-btn">📌 Fixează</button>
+          <button type="button" class="win-close-btn">✕</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div id="savedTicketsContainer" style="display: flex; flex-direction: column; gap: 0.65rem;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1: SETTINGS & WINDOW MANAGER -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+        <h2 style="font-size: 1.05rem; font-weight: 800;">⚙️ Setări, Manager Ferestre & Resetare din Fabrică</h2>
+        <button type="button" class="win-close-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-secondary);">
+        Activează sau dezactivează manual orice fereastră ai închis cu <strong>✕</strong>, sau apasă butonul de resetare pentru a readuce aplicația la setările inițiale.
+      </p>
+      <div id="windowManagerList" style="display: flex; flex-direction: column; gap: 0.55rem;"></div>
+      <div style="margin-top: 0.75rem; padding-top: 0.85rem; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: space-between; align-items: center;">
+        <button type="button" class="btn btn-danger" id="factoryResetBtn">
+          🔄 Resetare la Setările din Fabrică
+        </button>
+        <button type="button" class="btn btn-primary" id="doneSettingsBtn">
+          ✓ Gata
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: NUMBERED INSTRUCTIONS GUIDE (1-10) -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+        <h2 style="font-size: 1.05rem; font-weight: 800;">📖 Ghid Complet de Utilizare (Pas cu Pas)</h2>
+        <button type="button" class="win-close-btn" id="closeGuideBtn">✕</button>
+      </div>
+      <ol class="guide-list">
+        <li><strong>Alegerea Interfeței (Las Vegas vs. Anglia vs. România):</strong> Folosește bara de sus pentru a comuta instant între <em>🎰 Las Vegas Machine</em>, <em>🇬🇧 Loterii Anglia (UK)</em>, <em>🇷🇴 Loterii România (RO)</em>, <em>📊 Istoric & Hot/Cold</em>, <em>⭐ Bilete Salvate</em> sau <em>🌍 Toate Panourile</em>.</li>
+        <li><strong>Mod 6 Numere vs. 7 Numere (EuroMillions) pe Un Singur Rând:</strong> Pe mașina Las Vegas ai butoanele rapide <em>6 NUMERE (UK / RO)</em> și <em>7 NUMERE (EUROMILLIONS)</em>. Toți tamburii rămân aliniați pe un singur rând orizontal, cu simbolurile neon de cazino sus și numerele dedesubt.</li>
+        <li><strong>Cum tragi de manetă și introduci fisa:</strong> Apasă pe fanta verde <em>INSERT COIN / BAGĂ FISA</em> (cu sunet metalic realist multi-strat) sau lasă bifată <em>Auto-Fisă activă</em>, apoi apasă pe <em>maneta roșie</em> sau pe butonul auriu <em>🎰 ÎNVÂRTE / SPIN REELS</em>.</li>
+        <li><strong>Upgrade Dinamic al Zilelor (4 August 2004 → Azi/Viitor):</strong> În panoul <em>Motorul Dinamic de Calcul Zile</em> actualizezi oricând la data curentă (<em>⚡ Upgrade la Azi</em>), avansezi cu <em>+1 Zi</em>, <em>+7 Zile</em> sau sari la <em>🎯 Următoarea Extragere</em>.</li>
+        <li><strong>Datele de Naștere ale Apropiaților:</strong> Adaugă numele și data nașterii membrilor familiei sau prietenilor; aplicația extrage ziua, luna, anul, vârsta și numărul destinului pentru variantele Loto.</li>
+        <li><strong>Bile Interactive & Analiză Matematică:</strong> Poți bifa orice bilă jucată și vezi sub fiecare bilet <em>Suma totală</em> (comparată cu intervalul optim), <em>Par/Impar</em> și <em>Numerele consecutive</em>.</li>
+        <li><strong>Statistici Hot / Cold & Import Istoric:</strong> Analizează <em>Numerele Fierbinți (Hot 🔥)</em> și <em>Reci (Cold ❄️)</em> și lipește extrageri noi oficiale pentru actualizare instantă.</li>
+        <li><strong>Mutarea și Închiderea Ferestrelor:</strong> Trage orice fereastră din mânerul <em>⋮⋮ Mută</em>, fixeaz-o la loc cu <em>📌 Fixează</em> sau ascunde-o cu <em>✕</em>.</li>
+        <li><strong>Manager Ferestre & Resetare din Fabrică:</strong> Din <em>⚙️ Setări & Ferestre</em> reactivezi manual orice fereastră închisă sau apeși <em>🔄 Resetare la Setările din Fabrică</em>.</li>
+        <li><strong>Teme de Culoare & Export WhatsApp / Notion:</strong> Din butonul rotund <em>🎨</em> din dreapta sus alegi orice fundal dorești, iar cu <em>💬 WhatsApp</em> și <em>📋 Copiază Notion</em> îți salvezi biletele.</li>
+      </ol>
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-primary" id="doneGuideBtn">Am înțeles!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-banner" id="toastBanner"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. CONFIGURARE JOCURI ANGLIA (UK) & ROMÂNIA (RO)
+         ========================================================================= */
+      const GAMES_CONFIG = [
+        {
+          id: "uk-lotto",
+          country: "uk",
+          flag: "🇬🇧",
+          name: "UK Lotto (6 din 59)",
+          mainCount: 6,
+          mainMax: 59,
+          bonusCount: 0,
+          bonusMax: 0,
+          bonusLabel: "",
+          optimalSum: [140, 220],
+          sampleDraws: [
+            [4, 12, 23, 34, 45, 58],
+            [7, 14, 22, 31, 49, 52],
+            [2, 16, 27, 38, 44, 59],
+            [8, 19, 26, 33, 41, 55],
+            [5, 11, 24, 36, 47, 53],
+            [9, 14, 22, 29, 48, 57]
+          ]
+        },
+        {
+          id: "uk-euromillions",
+          country: "uk",
+          flag: "🇬🇧",
+          name: "EuroMillions UK (5/50 + 2 Lucky Stars)",
+          mainCount: 5,
+          mainMax: 50,
+          bonusCount: 2,
+          bonusMax: 12,
+          bonusLabel: "LUCKY STAR",
+          optimalSum: [95, 165],
+          sampleDraws: [
+            [4, 14, 22, 35, 48],
+            [8, 17, 26, 39, 44],
+            [3, 12, 21, 33, 49],
+            [6, 15, 24, 31, 46],
+            [9, 14, 28, 37, 50]
+          ]
+        },
+        {
+          id: "uk-setforlife",
+          country: "uk",
+          flag: "🇬🇧",
+          name: "Set For Life UK (5/47 + 1 Life Ball)",
+          mainCount: 5,
+          mainMax: 47,
+          bonusCount: 1,
+          bonusMax: 10,
+          bonusLabel: "LIFE BALL",
+          optimalSum: [85, 155],
+          sampleDraws: [
+            [4, 8, 19, 31, 44],
+            [6, 14, 22, 35, 46],
+            [2, 11, 25, 33, 41],
+            [9, 17, 26, 38, 45]
+          ]
+        },
+        {
+          id: "uk-thunderball",
+          country: "uk",
+          flag: "🇬🇧",
+          name: "Thunderball UK (5/39 + 1 Thunderball)",
+          mainCount: 5,
+          mainMax: 39,
+          bonusCount: 1,
+          bonusMax: 14,
+          bonusLabel: "THUNDERBALL",
+          optimalSum: [70, 130],
+          sampleDraws: [
+            [4, 12, 20, 28, 37],
+            [7, 14, 22, 31, 39],
+            [3, 9, 18, 26, 34],
+            [5, 15, 24, 30, 38]
+          ]
+        },
+        {
+          id: "ro-649",
+          country: "ro",
+          flag: "🇷🇴",
+          name: "Loto 6/49 România (6 din 49)",
+          mainCount: 6,
+          mainMax: 49,
+          bonusCount: 0,
+          bonusMax: 0,
+          bonusLabel: "",
+          optimalSum: [115, 185],
+          sampleDraws: [
+            [4, 8, 14, 22, 36, 49],
+            [5, 12, 19, 27, 38, 44],
+            [3, 11, 17, 25, 33, 46],
+            [6, 14, 23, 31, 40, 48],
+            [2, 9, 16, 24, 35, 47]
+          ]
+        },
+        {
+          id: "ro-540",
+          country: "ro",
+          flag: "🇷🇴",
+          name: "Loto 5/40 România (5 din 40)",
+          mainCount: 5,
+          mainMax: 40,
+          bonusCount: 0,
+          bonusMax: 0,
+          bonusLabel: "",
+          optimalSum: [75, 135],
+          sampleDraws: [
+            [4, 12, 18, 26, 39],
+            [7, 14, 22, 31, 40],
+            [3, 9, 17, 25, 34],
+            [5, 11, 20, 29, 37]
+          ]
+        },
+        {
+          id: "ro-joker",
+          country: "ro",
+          flag: "🇷🇴",
+          name: "Joker România (5/45 + 1/20)",
+          mainCount: 5,
+          mainMax: 45,
+          bonusCount: 1,
+          bonusMax: 20,
+          bonusLabel: "JOKER",
+          optimalSum: [85, 148],
+          sampleDraws: [
+            [4, 14, 22, 33, 44],
+            [6, 12, 25, 36, 41],
+            [2, 10, 19, 28, 43],
+            [8, 16, 24, 31, 45]
+          ]
+        },
+        {
+          id: "ro-eurojackpot",
+          country: "ro",
+          flag: "🇪🇺",
+          name: "Eurojackpot (5/50 + 2 Euro)",
+          mainCount: 5,
+          mainMax: 50,
+          bonusCount: 2,
+          bonusMax: 12,
+          bonusLabel: "EURO STAR",
+          optimalSum: [95, 165],
+          sampleDraws: [
+            [4, 14, 22, 34, 47],
+            [7, 15, 26, 38, 49],
+            [3, 11, 20, 32, 45],
+            [8, 16, 25, 39, 50]
+          ]
+        }
+      ];
+
+      const NEON_CASINO_SYMBOLS = [
+        { icon: "🍋", border: "#facc15", glow: "rgba(250, 204, 21, 0.55)" },
+        { icon: "7️⃣", border: "#f87171", glow: "rgba(248, 113, 113, 0.6)" },
+        { icon: "💎", border: "#38bdf8", glow: "rgba(56, 189, 248, 0.6)" },
+        { icon: "🍒", border: "#fb7185", glow: "rgba(251, 113, 133, 0.6)" },
+        { icon: "🔔", border: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)" },
+        { icon: "🍀", border: "#34d399", glow: "rgba(52, 211, 153, 0.55)" }
+      ];
+
+      const THEMES = {
+        indigo: {
+          "--bg-primary": "#0a0f1e",
+          "--bg-secondary": "#111936",
+          "--bg-card": "#162144",
+          "--bg-elevated": "#1e2c59",
+          "--text-primary": "#f1f5f9",
+          "--text-secondary": "#94a3b8",
+          "--border-color": "rgba(148, 163, 184, 0.22)"
+        },
+        royal: {
+          "--bg-primary": "#0c1938",
+          "--bg-secondary": "#132652",
+          "--bg-card": "#19326b",
+          "--bg-elevated": "#214087",
+          "--text-primary": "#f8fafc",
+          "--text-secondary": "#cbd5e1",
+          "--border-color": "rgba(191, 219, 254, 0.24)"
+        },
+        oled: {
+          "--bg-primary": "#050505",
+          "--bg-secondary": "#0f0f12",
+          "--bg-card": "#16161b",
+          "--bg-elevated": "#22222a",
+          "--text-primary": "#f8fafc",
+          "--text-secondary": "#a1a1aa",
+          "--border-color": "rgba(255, 255, 255, 0.16)"
+        },
+        emerald: {
+          "--bg-primary": "#061c17",
+          "--bg-secondary": "#0b2b23",
+          "--bg-card": "#103a30",
+          "--bg-elevated": "#164e40",
+          "--text-primary": "#ecfdf5",
+          "--text-secondary": "#a7f3d0",
+          "--border-color": "rgba(110, 231, 183, 0.22)"
+        },
+        bordeaux: {
+          "--bg-primary": "#1f0912",
+          "--bg-secondary": "#2f0e1c",
+          "--bg-card": "#401427",
+          "--bg-elevated": "#541b34",
+          "--text-primary": "#fff1f2",
+          "--text-secondary": "#fecdd3",
+          "--border-color": "rgba(253, 164, 175, 0.22)"
+        },
+        carbon: {
+          "--bg-primary": "#14171d",
+          "--bg-secondary": "#1d222b",
+          "--bg-card": "#262d39",
+          "--bg-elevated": "#323b4a",
+          "--text-primary": "#f8fafc",
+          "--text-secondary": "#cbd5e1",
+          "--border-color": "rgba(203, 213, 225, 0.2)"
+        },
+        light: {
+          "--bg-primary": "#f1f5f9",
+          "--bg-secondary": "#ffffff",
+          "--bg-card": "#f8fafc",
+          "--bg-elevated": "#e2e8f0",
+          "--text-primary": "#0f172a",
+          "--text-secondary": "#475569",
+          "--border-color": "rgba(15, 23, 42, 0.14)"
+        }
+      };
+
+      /* =========================================================================
+         2. STATE & PERSISTENCE
+         ========================================================================= */
+      const STORAGE_KEY = "loto_vegas_studio_v4";
+      const START_DATE_UTC = Date.UTC(2004, 7, 4); // 4 August 2004
+
+      let appState = {
+        activeView: "vegas",
+        theme: "indigo",
+        customBg: null,
+        soundEnabled: true,
+        birthdays: [
+          { id: "p1", name: "Data Bază (4 Aug 2004)", date: "2004-08-04", active: true }
+        ],
+        savedTickets: [],
+        customDraws: {},
+        closedWindows: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = { ...appState, ...parsed };
+          }
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      /* =========================================================================
+         3. WEB AUDIO API - SUNET REALIST DE FISĂ METALICĂ & LAS VEGAS
+         ========================================================================= */
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playVegasTone(type) {
+        if (!appState.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        if (type === "coin") {
+          const osc1 = ctx.createOscillator();
+          const gain1 = ctx.createGain();
+          osc1.type = "triangle";
+          osc1.frequency.setValueAtTime(1450, now);
+          osc1.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+          gain1.gain.setValueAtTime(0.28, now);
+          gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc1.connect(gain1).connect(ctx.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.07);
+
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = "sawtooth";
+          osc2.frequency.setValueAtTime(920, now + 0.06);
+          osc2.frequency.linearRampToValueAtTime(1680, now + 0.19);
+          gain2.gain.setValueAtTime(0.08, now + 0.06);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          osc2.connect(gain2).connect(ctx.destination);
+          osc2.start(now + 0.06);
+          osc2.stop(now + 0.21);
+
+          [2380, 3570].forEach((freq, idx) => {
+            const ringOsc = ctx.createOscillator();
+            const ringGain = ctx.createGain();
+            ringOsc.type = "sine";
+            ringOsc.frequency.setValueAtTime(freq, now + 0.18 + idx * 0.02);
+            ringGain.gain.setValueAtTime(0.18 / (idx + 1), now + 0.18 + idx * 0.02);
+            ringGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.56);
+            ringOsc.connect(ringGain).connect(ctx.destination);
+            ringOsc.start(now + 0.18 + idx * 0.02);
+            ringOsc.stop(now + 0.56);
+          });
+
+          const latchOsc = ctx.createOscillator();
+          const latchGain = ctx.createGain();
+          latchOsc.type = "square";
+          latchOsc.frequency.setValueAtTime(310, now + 0.29);
+          latchOsc.frequency.exponentialRampToValueAtTime(110, now + 0.35);
+          latchGain.gain.setValueAtTime(0.14, now + 0.29);
+          latchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          latchOsc.connect(latchGain).connect(ctx.destination);
+          latchOsc.start(now + 0.29);
+          latchOsc.stop(now + 0.36);
+        } else if (type === "lever") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(120, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "stop") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.08);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.18, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.32);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.32);
+          });
+        }
+      }
+
+      /* =========================================================================
+         4. TOAST & THEME SYSTEM
+         ========================================================================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+
+      function applyTheme(themeKey, customColor = null) {
+        const root = document.documentElement;
+        if (customColor) {
+          root.style.setProperty("--bg-primary", customColor);
+          root.style.setProperty("--bg-secondary", adjustHexBrightness(customColor, 14));
+          root.style.setProperty("--bg-card", adjustHexBrightness(customColor, 26));
+          root.style.setProperty("--bg-elevated", adjustHexBrightness(customColor, 38));
+          root.style.setProperty("--text-primary", "#f8fafc");
+          root.style.setProperty("--text-secondary", "#cbd5e1");
+          root.style.setProperty("--border-color", "rgba(255,255,255,0.22)");
+          appState.customBg = customColor;
+        } else {
+          const palette = THEMES[themeKey] || THEMES.indigo;
+          Object.entries(palette).forEach(([k, v]) => root.style.setProperty(k, v));
+          appState.theme = themeKey;
+          appState.customBg = null;
+        }
+        saveState();
+      }
+
+      function adjustHexBrightness(hex, amt) {
+        let col = hex.replace("#", "");
+        if (col.length === 3) col = col.split("").map((c) => c + c).join("");
+        const num = parseInt(col, 16);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00ff) + amt));
+        const b = Math.min(255, Math.max(0, (num & 0x0000ff) + amt));
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+
+      /* =========================================================================
+         5. DYNAMIC DATE SCHEMA ENGINE (4 AUG 2004 -> TARGET DATE)
+         ========================================================================= */
+      function formatISODate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function computeSchemaData() {
+        const endDateInput = document.getElementById("endDateInput");
+        const rawVal = (endDateInput && endDateInput.value) || formatISODate(new Date());
+        const parts = rawVal.split("-").map(Number);
+        const targetUTC = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+
+        const diffMs = Math.max(0, targetUTC - START_DATE_UTC);
+        const totalDays = Math.floor(diffMs / 86400000);
+        const inclusiveDays = totalDays + 1;
+        const weeks = Math.floor(totalDays / 7);
+        const remDays = totalDays % 7;
+
+        let years = parts[0] - 2004;
+        let months = parts[1] - 8;
+        let days = parts[2] - 4;
+        if (days < 0) {
+          months -= 1;
+          const prevMonthDays = new Date(Date.UTC(parts[0], parts[1] - 1, 0)).getUTCDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        let leapCount = 0;
+        const leapList = [];
+        for (let y = 2008; y <= parts[0]; y += 4) {
+          if ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0) {
+            const leapDayUTC = Date.UTC(y, 1, 29);
+            if (leapDayUTC >= START_DATE_UTC && leapDayUTC <= targetUTC) {
+              leapCount++;
+              leapList.push(y % 100);
+            }
+          }
+        }
+
+        const dayStr = String(totalDays);
+        const pairsFromTotal = [];
+        for (let i = 0; i < dayStr.length - 1; i++) {
+          const val = parseInt(dayStr.slice(i, i + 2), 10);
+          if (val >= 1 && val <= 59) pairsFromTotal.push(val);
+        }
+
+        const digitSum = dayStr.split("").reduce((acc, ch) => acc + Number(ch), 0);
+        const targetShortYear = parts[0] % 100;
+
+        const rawPool = [
+          4,
+          8,
+          parts[2],
+          parts[1],
+          targetShortYear,
+          years,
+          months,
+          days,
+          remDays,
+          leapCount,
+          digitSum,
+          weeks % 59 || 52,
+          Math.floor(weeks / 100),
+          weeks % 100,
+          ...pairsFromTotal,
+          ...leapList
+        ];
+
+        const uniqueSchemaNums = Array.from(
+          new Set(rawPool.filter((n) => Number.isInteger(n) && n >= 1 && n <= 59))
+        ).sort((a, b) => a - b);
+
+        return {
+          targetStr: rawVal,
+          totalDays,
+          inclusiveDays,
+          weeks,
+          remDays,
+          years,
+          months,
+          days,
+          leapCount,
+          schemaNums: uniqueSchemaNums
+        };
+      }
+
+      /* =========================================================================
+         6. LOVED ONES BIRTHDAYS POOL
+         ========================================================================= */
+      function getBirthdaysNumberPool() {
+        const pool = new Set();
+        const refYear = new Date().getFullYear();
+
+        appState.birthdays.forEach((p) => {
+          if (!p.active || !p.date) return;
+          const [y, m, d] = p.date.split("-").map(Number);
+          if (!y || !m || !d) return;
+          const shortY = y % 100;
+          const age = Math.max(1, refYear - y);
+          const destiny = String(`${y}${m}${d}`)
+            .split("")
+            .reduce((a, b) => a + Number(b), 0);
+
+          [d, m, shortY, age, destiny, d + m].forEach((n) => {
+            if (n >= 1 && n <= 59) pool.add(n);
+          });
+        });
+
+        return Array.from(pool).sort((a, b) => a - b);
+      }
+
+      function renderBirthdaysList() {
+        const container = document.getElementById("birthdaysListContainer");
+        if (!container) return;
+
+        if (appState.birthdays.length === 0) {
+          container.innerHTML = `<div style="font-size: 0.84rem; color: var(--text-secondary);">Nu ai adăugat încă nicio dată de naștere. Adaugă mai sus!</div>`;
+          return;
+        }
+
+        const refYear = new Date().getFullYear();
+        container.innerHTML = appState.birthdays
+          .map((p) => {
+            const [y, m, d] = p.date.split("-").map(Number);
+            const age = Math.max(0, refYear - y);
+            const destiny = String(`${y}${m}${d}`)
+              .split("")
+              .reduce((a, b) => a + Number(b), 0);
+            return `
+              <div class="person-pill">
+                <div style="display: flex; align-items: center; gap: 0.6rem;">
+                  <input type="checkbox" data-toggle-person="${p.id}" ${p.active ? "checked" : ""} style="width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer;" />
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.88rem;">${escapeHtml(p.name)} <span style="color: var(--gold);">(${p.date})</span></div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">
+                      Zi: <strong>${d}</strong> • Lună: <strong>${m}</strong> • An: <strong>'${String(y).slice(-2)}</strong> • Vârstă: <strong>${age} ani</strong> • Nr. Destin: <strong>${destiny}</strong>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-danger" data-del-person="${p.id}">✕ Șterge</button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /* =========================================================================
+         7. HOT & COLD STATISTICS ENGINE
+         ========================================================================= */
+      function getGameDraws(game) {
+        const custom = appState.customDraws[game.id] || [];
+        return [...custom, ...game.sampleDraws];
+      }
+
+      function computeHotColdStats(game) {
+        const draws = getGameDraws(game);
+        const freq = {};
+        for (let i = 1; i <= game.mainMax; i++) freq[i] = 0;
+
+        draws.forEach((draw) => {
+          draw.forEach((n) => {
+            if (freq[n] !== undefined) freq[n]++;
+          });
+        });
+
+        const sorted = Object.entries(freq)
+          .map(([num, count]) => ({ num: Number(num), count }))
+          .sort((a, b) => b.count - a.count || a.num - b.num);
+
+        const hot = sorted.slice(0, 10);
+        const cold = [...sorted].reverse().slice(0, 10);
+
+        return { draws, hot, cold };
+      }
+
+      function renderStatsWindow() {
+        const selectEl = document.getElementById("statsGameSelect");
+        if (!selectEl) return;
+        const gameId = selectEl.value || GAMES_CONFIG[0].id;
+        const game = GAMES_CONFIG.find((g) => g.id === gameId) || GAMES_CONFIG[0];
+        const { draws, hot, cold } = computeHotColdStats(game);
+
+        const hcDisplay = document.getElementById("hotColdDisplay");
+        if (hcDisplay) {
+          hcDisplay.innerHTML = `
+            <div class="hc-box">
+              <div style="font-weight: 800; font-size: 0.9rem; color: #fca5a5;">🔥 Top 10 Cele Mai Extrase (Hot) — ${game.name}</div>
+              <div class="hc-chips">
+                ${hot.map((item) => `<span class="hc-chip hot">${item.num} <small>(${item.count}x)</small></span>`).join("")}
+              </div>
+            </div>
+            <div class="hc-box">
+              <div style="font-weight: 800; font-size: 0.9rem; color: #bae6fd;">❄️ Top 10 Cele Mai Rar Extrase / Întârziate (Cold)</div>
+              <div class="hc-chips">
+                ${cold.map((item) => `<span class="hc-chip cold">${item.num} <small>(${item.count}x)</small></span>`).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        const recentDiv = document.getElementById("recentDrawsList");
+        if (recentDiv) {
+          recentDiv.innerHTML = `<strong>Ultimele ${Math.min(6, draws.length)} extrageri analizate (${draws.length} total în bază):</strong><br/>` +
+            draws
+              .slice(0, 6)
+              .map((d, idx) => `#${idx + 1}: <strong>${d.join(" – ")}</strong>`)
+              .join(" &nbsp;|&nbsp; ");
+        }
+      }
+
+      /* =========================================================================
+         8. COMBINATION GENERATOR & MATHEMATICAL ANALYZER
+         ========================================================================= */
+      function pickUniqueNumbers(count, maxVal, preferredPool = []) {
+        const chosen = new Set();
+        const validPreferred = preferredPool.filter((n) => n >= 1 && n <= maxVal);
+        const shuffledPref = [...validPreferred].sort(() => Math.random() - 0.5);
+
+        for (const n of shuffledPref) {
+          if (chosen.size >= count) break;
+          chosen.add(n);
+        }
+
+        let safety = 0;
+        while (chosen.size < count && safety < 500) {
+          const rnd = Math.floor(Math.random() * maxVal) + 1;
+          chosen.add(rnd);
+          safety++;
+        }
+
+        return Array.from(chosen).sort((a, b) => a - b);
+      }
+
+      function generateTicketForGame(game, strategy) {
+        const schema = computeSchemaData().schemaNums;
+        const bdays = getBirthdaysNumberPool();
+        const { hot, cold } = computeHotColdStats(game);
+        const hotNums = hot.map((h) => h.num);
+        const coldNums = cold.map((c) => c.num);
+
+        let pool = [];
+        if (strategy === "schema") {
+          pool = schema;
+        } else if (strategy === "birthdays") {
+          pool = bdays.length ? bdays : schema;
+        } else if (strategy === "hot") {
+          pool = hotNums;
+        } else if (strategy === "cold") {
+          pool = coldNums;
+        } else if (strategy === "random") {
+          pool = [];
+        } else {
+          pool = Array.from(new Set([...schema, ...bdays, ...hotNums.slice(0, 5)]));
+        }
+
+        const main = pickUniqueNumbers(game.mainCount, game.mainMax, pool);
+        const bonus =
+          game.bonusCount > 0 ? pickUniqueNumbers(game.bonusCount, game.bonusMax, pool) : [];
+
+        return { main, bonus };
+      }
+
+      function analyzeTicketMath(numbers, optimalRange) {
+        const sum = numbers.reduce((a, b) => a + b, 0);
+        const evens = numbers.filter((n) => n % 2 === 0).length;
+        const odds = numbers.length - evens;
+        let consecutivePairs = 0;
+        for (let i = 0; i < numbers.length - 1; i++) {
+          if (numbers[i + 1] - numbers[i] === 1) consecutivePairs++;
+        }
+        const isOptimalSum = sum >= optimalRange[0] && sum <= optimalRange[1];
+        return { sum, evens, odds, consecutivePairs, isOptimalSum, optimalRange };
+      }
+
+      /* =========================================================================
+         9. RENDER LOTTERY CARDS & SAVED TICKETS
+         ========================================================================= */
+      let generatedVariantsCache = {};
+
+      function buildAllVariantsCache() {
+        const stratEl = document.getElementById("globalStrategySelect");
+        const strategy = (stratEl && stratEl.value) || "mix";
+        GAMES_CONFIG.forEach((game) => {
+          generatedVariantsCache[game.id] = [
+            generateTicketForGame(game, strategy),
+            generateTicketForGame(game, strategy)
+          ];
+        });
+      }
+
+      function renderGamesSection() {
+        const grid = document.getElementById("gamesGridContainer");
+        const titleEl = document.getElementById("gamesWindowTitle");
+        if (!grid) return;
+
+        let filteredGames = GAMES_CONFIG;
+        if (appState.activeView === "uk") {
+          filteredGames = GAMES_CONFIG.filter((g) => g.country === "uk");
+          if (titleEl) titleEl.textContent = "🇬🇧 Loterii Anglia (UK) — Variante Generate";
+        } else if (appState.activeView === "ro") {
+          filteredGames = GAMES_CONFIG.filter((g) => g.country === "ro");
+          if (titleEl) titleEl.textContent = "🇷🇴 Loterii România (RO) — Variante Generate";
+        } else {
+          if (titleEl) titleEl.textContent = "🌍 Toate Loteriile (Anglia UK + România RO)";
+        }
+
+        grid.innerHTML = filteredGames
+          .map((game) => {
+            const variants = generatedVariantsCache[game.id] || [];
+            return `
+              <div class="game-card">
+                <div class="game-card-header">
+                  <div>
+                    <div style="font-weight: 800; font-size: 0.95rem;">${game.flag} ${game.name}</div>
+                    <div style="font-size: 0.74rem; color: var(--text-secondary);">
+                      Interval optim sumă: ${game.optimalSum[0]} – ${game.optimalSum[1]}
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-primary" data-add-variant="${game.id}">
+                    🎲 + Variantă
+                  </button>
+                </div>
+
+                ${variants
+                  .map((v, vIdx) => {
+                    const math = analyzeTicketMath(v.main, game.optimalSum);
+                    const ticketText = formatTicketShareText(game, v.main, v.bonus);
+                    return `
+                      <div class="variant-box">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                          <span style="font-size: 0.75rem; font-weight: 800; color: var(--gold);">Varianta #${vIdx + 1}</span>
+                          <div style="display: flex; gap: 0.35rem;">
+                            <button type="button" class="btn btn-sm" data-copy-text="${encodeURIComponent(ticketText)}" title="Copiază">📋</button>
+                            <button type="button" class="btn btn-sm btn-whatsapp" data-wa-text="${encodeURIComponent(ticketText)}" title="Trimite pe WhatsApp">💬</button>
+                            <button type="button" class="btn btn-sm btn-primary" data-save-ticket="${game.id}:${vIdx}" title="Salvează bilet">⭐</button>
+                          </div>
+                        </div>
+
+                        <div class="balls-row">
+                          ${v.main.map((n) => `<span class="lotto-ball" data-toggle-ball="1">${n}</span>`).join("")}
+                          ${
+                            v.bonus.length
+                              ? `<span class="balls-divider"></span>` +
+                                v.bonus.map((b) => `<span class="lotto-ball bonus-ball" data-toggle-ball="1" title="${game.bonusLabel}">${b}</span>`).join("")
+                              : ""
+                          }
+                        </div>
+
+                        <div class="math-row">
+                          <span class="metric-pill ${math.isOptimalSum ? "optimal" : ""}">
+                            Σ Sumă: ${math.sum} ${math.isOptimalSum ? "✓" : ""}
+                          </span>
+                          <span class="metric-pill">Par/Impar: ${math.evens}P / ${math.odds}I</span>
+                          <span class="metric-pill">Consecutive: ${math.consecutivePairs}</span>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function formatTicketShareText(game, main, bonus) {
+        const bPart = bonus && bonus.length ? ` | ${game.bonusLabel}: ${bonus.join(" - ")}` : "";
+        return `🎰 ${game.name}\nNumere: ${main.join(" - ")}${bPart}`;
+      }
+
+      function renderSavedTickets() {
+        const badge = document.getElementById("savedCountBadge");
+        if (badge) badge.textContent = appState.savedTickets.length;
+
+        const container = document.getElementById("savedTicketsContainer");
+        if (!container) return;
+
+        if (appState.savedTickets.length === 0) {
+          container.innerHTML = `<div style="font-size: 0.85rem; color: var(--text-secondary);">Nu ai salvat niciun bilet încă. Apasă pe <strong>⭐ Salvează Bilet</strong> la orice variantă!</div>`;
+          return;
+        }
+
+        container.innerHTML = appState.savedTickets
+          .map((t, idx) => {
+            const shareStr = `${t.gameName}: ${t.main.join(" - ")}${t.bonus.length ? ` | ${t.bonusLabel}: ${t.bonus.join(" - ")}` : ""}`;
+            return `
+              <div class="person-pill">
+                <div>
+                  <div style="font-weight: 800; font-size: 0.88rem; color: var(--gold);">${escapeHtml(t.gameName)}</div>
+                  <div style="font-size: 0.86rem; font-weight: 700; margin-top: 2px;">
+                    ${t.main.join(" – ")}${t.bonus.length ? ` &nbsp;|&nbsp; <span style="color: #fbbf24;">${t.bonusLabel}: ${t.bonus.join(" – ")}</span>` : ""}
+                  </div>
+                  <div style="font-size: 0.72rem; color: var(--text-secondary);">Salvat la: ${t.dateStr}</div>
+                </div>
+                <div style="display: flex; gap: 0.4rem;">
+                  <button type="button" class="btn btn-sm" data-copy-text="${encodeURIComponent(shareStr)}">📋 Copiază</button>
+                  <button type="button" class="btn btn-sm btn-whatsapp" data-wa-text="${encodeURIComponent(shareStr)}">💬 WhatsApp</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-del-saved="${idx}">✕</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      /* =========================================================================
+         10. LAS VEGAS SLOT MACHINE CONTROLLER (SINGLE-ROW 3D CYLINDRICAL REELS)
+         ========================================================================= */
+      let vegasCredits = 1;
+      let vegasIsSpinning = false;
+      let vegasLastResult = null;
+
+      function insertVegasCoin() {
+        vegasCredits += 1;
+        document.getElementById("vegasCreditsLabel").textContent = `FISE: ${vegasCredits}`;
+        document.getElementById("vegasCoinSlot").classList.add("coin-inserted");
+        document.getElementById("vegasLeverTrack").classList.add("ready");
+
+        const coinEl = document.getElementById("vegasAnimatedCoin");
+        coinEl.classList.remove("drop");
+        void coinEl.offsetWidth;
+        coinEl.classList.add("drop");
+
+        playVegasTone("coin");
+        document.getElementById("vegasStatusBanner").innerHTML =
+          `🪙 FISĂ ACCEPTATĂ • CREDITE DISPONIBILE: ${vegasCredits} • TRAGE MANETA ROȘIE!`;
+      }
+
+      function renderVegasDrumsInitial() {
+        const selectEl = document.getElementById("vegasGameSelect");
+        const gameId = (selectEl && selectEl.value) || "uk-euromillions";
+        const game = GAMES_CONFIG.find((g) => g.id === gameId) || GAMES_CONFIG[1];
+        const frame = document.getElementById("vegasReelsFrame");
+        if (!game || !frame) return;
+
+        const totalReels = game.mainCount + game.bonusCount;
+        frame.style.setProperty("--reel-count", String(totalReels));
+
+        const mode6Btn = document.getElementById("vegasMode6Btn");
+        const mode7Btn = document.getElementById("vegasMode7Btn");
+        if (mode6Btn && mode7Btn) {
+          mode6Btn.classList.toggle("active", totalReels === 6);
+          mode7Btn.classList.toggle("active", totalReels === 7);
+        }
+
+        const defaultPreview = generateTicketForGame(game, document.getElementById("vegasSourceSelect").value || "mix");
+        vegasLastResult = { main: defaultPreview.main, bonus: defaultPreview.bonus, gameId: game.id };
+
+        let drumsHtml = `
+          <div class="payline-triangle-left"></div>
+          <div class="payline-triangle-right"></div>
+          <div class="reels-center-line"></div>
+        `;
+
+        for (let i = 0; i < game.mainCount; i++) {
+          const sym = NEON_CASINO_SYMBOLS[i % NEON_CASINO_SYMBOLS.length];
+          const numStr = String(defaultPreview.main[i]).padStart(2, "0");
+          drumsHtml += `
+            <div class="reel-drum" id="vegas-drum-m-${i}">
+              <div class="neon-icon-box" style="--neon-border: ${sym.border}; --neon-glow: ${sym.glow};">
+                <span class="casino-symbol">${sym.icon}</span>
+              </div>
+              <div class="reel-bottom-half">
+                <span class="reel-number">${numStr}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        for (let j = 0; j < game.bonusCount; j++) {
+          const bonusTag = game.bonusLabel || "LUCKY STAR";
+          const bonusStr = String(defaultPreview.bonus[j]).padStart(2, "0");
+          drumsHtml += `
+            <div class="reel-drum bonus-drum" id="vegas-drum-b-${j}">
+              <div class="neon-icon-box" style="--neon-border: #fbbf24; --neon-glow: rgba(251, 191, 36, 0.65);">
+                <span class="casino-symbol">⭐</span>
+              </div>
+              <div class="reel-bottom-half">
+                <div class="lucky-star-badge">
+                  <span class="reel-number">${bonusStr}</span>
+                </div>
+                <span class="lucky-star-pill">${bonusTag}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        frame.innerHTML = drumsHtml;
+        updateVegasTelemetryBar(game, defaultPreview.main, defaultPreview.bonus, false);
+      }
+
+      function updateVegasTelemetryBar(game, mainNums, bonusNums, hasJackpotBonus) {
+        const banner = document.getElementById("vegasStatusBanner");
+        if (!banner) return;
+        const math = analyzeTicketMath(mainNums, game.optimalSum);
+        const srcSel = document.getElementById("vegasSourceSelect");
+        const srcLabel = srcSel ? srcSel.options[srcSel.selectedIndex].text.replace(/^[^\w]+/, "").toUpperCase() : "MIX SUPREM";
+        const bonusTxt = hasJackpotBonus ? " • ✨ JACKPOT BONUS 3X!" : "";
+        banner.innerHTML =
+          `🎰 ${game.name.toUpperCase()} • ${srcLabel} • PAR: ${math.evens} / IMPAR: ${math.odds} • SUMĂ: ${math.sum}${bonusTxt}`;
+      }
+
+      function pullVegasLeverAndSpin() {
+        if (vegasIsSpinning) return;
+
+        const autoCoinEl = document.getElementById("vegasAutoCoinChk");
+        const autoCoin = autoCoinEl ? autoCoinEl.checked : true;
+
+        if (vegasCredits <= 0) {
+          if (autoCoin) {
+            insertVegasCoin();
+          } else {
+            playVegasTone("lever");
+            document.getElementById("vegasStatusBanner").innerHTML =
+              `⚠️ FĂRĂ FISE! APASĂ PE FANTA VERDE „INSERT COIN / BAGĂ FISA” PENTRU A JUCA.`;
+            showToast("🪙 Introdu mai întâi o fisă în aparat!");
+            return;
+          }
+        }
+
+        vegasCredits = Math.max(0, vegasCredits - 1);
+        document.getElementById("vegasCreditsLabel").textContent = `FISE: ${vegasCredits}`;
+        if (vegasCredits === 0 && !autoCoin) {
+          document.getElementById("vegasCoinSlot").classList.remove("coin-inserted");
+          document.getElementById("vegasLeverTrack").classList.remove("ready");
+        }
+
+        vegasIsSpinning = true;
+        const leverTrack = document.getElementById("vegasLeverTrack");
+        leverTrack.classList.add("pulled");
+        playVegasTone("lever");
+        setTimeout(() => leverTrack.classList.remove("pulled"), 320);
+
+        const gameId = document.getElementById("vegasGameSelect").value;
+        const source = document.getElementById("vegasSourceSelect").value;
+        const game = GAMES_CONFIG.find((g) => g.id === gameId) || GAMES_CONFIG[1];
+
+        if (!document.getElementById("vegas-drum-m-0")) {
+          renderVegasDrumsInitial();
+        }
+
+        const target = generateTicketForGame(game, source);
+        vegasLastResult = { main: target.main, bonus: target.bonus, gameId };
+
+        document.getElementById("vegasStatusBanner").innerHTML =
+          `🎰 TAMBURII SE ÎNVÂRT PENTRU ${game.name.toUpperCase()}...`;
+
+        const intervals = [];
+        const finalSymbols = [];
+
+        try {
+          for (let i = 0; i < game.mainCount; i++) {
+            const drum = document.getElementById(`vegas-drum-m-${i}`);
+            if (!drum) continue;
+            const numSpan = drum.querySelector(".reel-number");
+            const symSpan = drum.querySelector(".casino-symbol");
+            const iconBox = drum.querySelector(".neon-icon-box");
+            const chosenSym = NEON_CASINO_SYMBOLS[Math.floor(Math.random() * NEON_CASINO_SYMBOLS.length)];
+            finalSymbols.push(chosenSym);
+            const paddedFinal = String(target.main[i]).padStart(2, "0");
+
+            drum.classList.add("spinning");
+            const iv = setInterval(() => {
+              const rndNum = Math.floor(Math.random() * game.mainMax) + 1;
+              numSpan.textContent = String(rndNum).padStart(2, "0");
+              const rndS = NEON_CASINO_SYMBOLS[Math.floor(Math.random() * NEON_CASINO_SYMBOLS.length)];
+              symSpan.textContent = rndS.icon;
+              if (iconBox) {
+                iconBox.style.setProperty("--neon-border", rndS.border);
+                iconBox.style.setProperty("--neon-glow", rndS.glow);
+              }
+            }, 55);
+            intervals.push({ iv, drum, numSpan, symSpan, iconBox, finalVal: paddedFinal, finalSym: chosenSym });
+          }
+
+          for (let j = 0; j < game.bonusCount; j++) {
+            const drum = document.getElementById(`vegas-drum-b-${j}`);
+            if (!drum) continue;
+            const numSpan = drum.querySelector(".reel-number");
+            const symSpan = drum.querySelector(".casino-symbol");
+            const iconBox = drum.querySelector(".neon-icon-box");
+            const bonusSym = { icon: "⭐", border: "#fbbf24", glow: "rgba(251, 191, 36, 0.65)" };
+            finalSymbols.push(bonusSym);
+            const paddedBonus = String(target.bonus[j]).padStart(2, "0");
+
+            drum.classList.add("spinning");
+            const iv = setInterval(() => {
+              const rndB = Math.floor(Math.random() * game.bonusMax) + 1;
+              numSpan.textContent = String(rndB).padStart(2, "0");
+              symSpan.textContent = Math.random() > 0.5 ? "⭐" : "🌟";
+            }, 55);
+            intervals.push({ iv, drum, numSpan, symSpan, iconBox, finalVal: paddedBonus, finalSym: bonusSym });
+          }
+
+          const finishAllReels = () => {
+            try {
+              intervals.forEach((item) => {
+                clearInterval(item.iv);
+                item.drum.classList.remove("spinning");
+                item.numSpan.textContent = item.finalVal;
+                item.symSpan.textContent = item.finalSym.icon;
+                if (item.iconBox) {
+                  item.iconBox.style.setProperty("--neon-border", item.finalSym.border);
+                  item.iconBox.style.setProperty("--neon-glow", item.finalSym.glow);
+                }
+              });
+
+              const counts = {};
+              finalSymbols.forEach((s) => {
+                counts[s.icon] = (counts[s.icon] || 0) + 1;
+              });
+              const hasBonus = Object.values(counts).some((c) => c >= 3);
+              updateVegasTelemetryBar(game, target.main, target.bonus, hasBonus);
+            } finally {
+              vegasIsSpinning = false;
+            }
+          };
+
+          intervals.forEach((item, idx) => {
+            setTimeout(() => {
+              clearInterval(item.iv);
+              item.drum.classList.remove("spinning");
+              item.numSpan.textContent = item.finalVal;
+              item.symSpan.textContent = item.finalSym.icon;
+              if (item.iconBox) {
+                item.iconBox.style.setProperty("--neon-border", item.finalSym.border);
+                item.iconBox.style.setProperty("--neon-glow", item.finalSym.glow);
+              }
+              playVegasTone(idx === intervals.length - 1 ? "win" : "stop");
+
+              if (idx === intervals.length - 1) {
+                finishAllReels();
+              }
+            }, 420 + idx * 165);
+          });
+
+          setTimeout(() => {
+            if (vegasIsSpinning) finishAllReels();
+          }, 2100);
+        } catch (err) {
+          intervals.forEach((item) => clearInterval(item.iv));
+          vegasIsSpinning = false;
+        }
+      }
+
+      /* =========================================================================
+         11. VIEW SWITCHER, DRAG & DROP WINDOWS, SETTINGS & FACTORY RESET
+         ========================================================================= */
+      function setActiveView(view) {
+        appState.activeView = view;
+        saveState();
+
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.view === view);
+        });
+
+        const winVegas = document.getElementById("win-vegas");
+        const winSchema = document.getElementById("win-schema");
+        const winBirthdays = document.getElementById("win-birthdays");
+        const winGames = document.getElementById("win-games");
+        const winStats = document.getElementById("win-stats");
+        const winSaved = document.getElementById("win-saved");
+
+        const allWins = [winVegas, winSchema, winBirthdays, winGames, winStats, winSaved];
+        allWins.forEach((w) => {
+          if (!w) return;
+          if (appState.closedWindows.includes(w.id)) {
+            w.classList.add("hidden-window");
+          } else {
+            w.classList.remove("hidden-window");
+          }
+        });
+
+        if (view === "vegas") {
+          winVegas.style.display = appState.closedWindows.includes("win-vegas") ? "none" : "block";
+          winGames.style.display = "none";
+          winStats.style.display = "none";
+          winSaved.style.display = "none";
+          winSchema.style.display = appState.closedWindows.includes("win-schema") ? "none" : "block";
+          winBirthdays.style.display = appState.closedWindows.includes("win-birthdays") ? "none" : "block";
+        } else if (view === "uk" || view === "ro") {
+          winVegas.style.display = "none";
+          winStats.style.display = "none";
+          winSaved.style.display = "none";
+          winGames.style.display = appState.closedWindows.includes("win-games") ? "none" : "block";
+          winSchema.style.display = appState.closedWindows.includes("win-schema") ? "none" : "block";
+          winBirthdays.style.display = appState.closedWindows.includes("win-birthdays") ? "none" : "block";
+          renderGamesSection();
+        } else if (view === "all") {
+          allWins.forEach((w) => {
+            if (w && !appState.closedWindows.includes(w.id)) w.style.display = "block";
+          });
+          renderGamesSection();
+          renderStatsWindow();
+          renderSavedTickets();
+        } else if (view === "stats") {
+          winVegas.style.display = "none";
+          winGames.style.display = "none";
+          winSaved.style.display = "none";
+          winSchema.style.display = "none";
+          winBirthdays.style.display = "none";
+          winStats.style.display = appState.closedWindows.includes("win-stats") ? "none" : "block";
+          renderStatsWindow();
+        } else if (view === "saved") {
+          winVegas.style.display = "none";
+          winGames.style.display = "none";
+          winStats.style.display = "none";
+          winSchema.style.display = "none";
+          winBirthdays.style.display = "none";
+          winSaved.style.display = appState.closedWindows.includes("win-saved") ? "none" : "block";
+          renderSavedTickets();
+        }
+      }
+
+      function initWindowDragAndDrop() {
+        document.querySelectorAll(".modular-window").forEach((win) => {
+          const handle = win.querySelector(".drag-handle");
+          const closeBtn = win.querySelector(".win-close-btn");
+          const resetPosBtn = win.querySelector(".reset-pos-btn");
+
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+              if (!appState.closedWindows.includes(win.id)) {
+                appState.closedWindows.push(win.id);
+                saveState();
+              }
+              win.classList.add("hidden-window");
+              showToast(`Fereastra a fost închisă. O poți reactiva din ⚙️ Setări.`);
+            });
+          }
+
+          if (resetPosBtn) {
+            resetPosBtn.addEventListener("click", () => {
+              win.style.transform = "translate(0px, 0px)";
+              win.dataset.dx = "0";
+              win.dataset.dy = "0";
+              showToast("📌 Poziția ferestrei a fost fixată la locul inițial.");
+            });
+          }
+
+          if (!handle) return;
+
+          let isDragging = false;
+          let startX = 0;
+          let startY = 0;
+          let baseX = 0;
+          let baseY = 0;
+
+          const onStart = (clientX, clientY) => {
+            isDragging = true;
+            startX = clientX;
+            startY = clientY;
+            baseX = parseFloat(win.dataset.dx || "0");
+            baseY = parseFloat(win.dataset.dy || "0");
+            win.classList.add("is-dragged");
+          };
+
+          const onMove = (clientX, clientY) => {
+            if (!isDragging) return;
+            const dx = baseX + (clientX - startX);
+            const dy = baseY + (clientY - startY);
+            win.dataset.dx = String(dx);
+            win.dataset.dy = String(dy);
+            win.style.transform = `translate(${dx}px, ${dy}px)`;
+          };
+
+          const onEnd = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            win.classList.remove("is-dragged");
+          };
+
+          handle.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            onStart(e.clientX, e.clientY);
+          });
+          window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+          window.addEventListener("mouseup", onEnd);
+
+          handle.addEventListener("touchstart", (e) => {
+            if (e.touches.length === 1) {
+              onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+          window.addEventListener("touchmove", (e) => {
+            if (isDragging && e.touches.length === 1) {
+              onMove(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+          window.addEventListener("touchend", onEnd);
+        });
+      }
+
+      function renderWindowManagerModal() {
+        const list = document.getElementById("windowManagerList");
+        if (!list) return;
+        const windows = document.querySelectorAll(".modular-window");
+        list.innerHTML = Array.from(windows)
+          .map((win) => {
+            const isClosed = appState.closedWindows.includes(win.id);
+            const title = win.dataset.winTitle || win.id;
+            return `
+              <div class="person-pill">
+                <span style="font-weight: 700; font-size: 0.86rem;">${escapeHtml(title)}</span>
+                <button type="button" class="btn btn-sm ${isClosed ? "btn-primary" : ""}" data-toggle-win="${win.id}">
+                  ${isClosed ? "👁️ Reactivează Fereastra" : "✓ Activă (Ascunde)"}
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function factoryResetApp() {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = {
+          activeView: "vegas",
+          theme: "indigo",
+          customBg: null,
+          soundEnabled: true,
+          birthdays: [
+            { id: "p1", name: "Data Bază (4 Aug 2004)", date: "2004-08-04", active: true }
+          ],
+          savedTickets: [],
+          customDraws: {},
+          closedWindows: []
+        };
+        document.querySelectorAll(".modular-window").forEach((win) => {
+          win.classList.remove("hidden-window");
+          win.style.transform = "translate(0px, 0px)";
+          win.dataset.dx = "0";
+          win.dataset.dy = "0";
+        });
+        applyTheme("indigo");
+        const endDateInput = document.getElementById("endDateInput");
+        if (endDateInput) endDateInput.value = formatISODate(new Date());
+        recalculateAll();
+        renderVegasDrumsInitial();
+        setActiveView("vegas");
+        renderWindowManagerModal();
+        showToast("🔄 Aplicația a revenit complet la setările din fabrică!");
+      }
+
+      /* =========================================================================
+         12. CLIPBOARD, WHATSAPP, SHARE & NOTION EXPORT
+         ========================================================================= */
+      function copyTextSafe(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("📋 Copiat în clipboard!");
+        } catch (e) {
+          showToast("⚠️ Nu s-a putut copia automat.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function shareWhatsApp(text) {
+        const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function shareNativeOrFallback(text) {
+        if (navigator.share) {
+          navigator.share({ title: "Variante Loto RO + UK", text }).catch(() => {});
+        } else {
+          copyTextSafe(text);
+        }
+      }
+
+      function buildNotionMarkdown() {
+        const s = computeSchemaData();
+        let md = `# 🎰 Variante Loto RO + UK — Schema 4 Aug 2004 → ${s.targetStr}\n\n`;
+        md += `- **Total zile:** ${s.totalDays.toLocaleString("ro-RO")} (sau ${s.inclusiveDays.toLocaleString("ro-RO")} inclusiv capetele)\n`;
+        md += `- **Durată:** ${s.years} ani, ${s.months} luni, ${s.days} zile (${s.weeks} săptămâni + ${s.remDays} zile)\n`;
+        md += `- **Cifre schemă:** \`${s.schemaNums.join(", ")}\`\n\n`;
+
+        GAMES_CONFIG.forEach((g) => {
+          const vars = generatedVariantsCache[g.id] || [];
+          md += `### ${g.flag} ${g.name}\n`;
+          vars.forEach((v, idx) => {
+            const bStr = v.bonus.length ? ` | **${g.bonusLabel}:** \`${v.bonus.join(" - ")}\`` : "";
+            md += `* **Varianta ${idx + 1}:** \`${v.main.join(" - ")}\`${bStr}\n`;
+          });
+          md += `\n`;
+        });
+        return md;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* =========================================================================
+         13. FULL RECALCULATION & EVENT BINDINGS
+         ========================================================================= */
+      function recalculateAll() {
+        const s = computeSchemaData();
+        const statsGrid = document.getElementById("schemaStatsGrid");
+        if (statsGrid) {
+          statsGrid.innerHTML = `
+            <div class="stat-tile">
+              <div class="stat-tile-label">Total Zile Exacte</div>
+              <div class="stat-tile-val">${s.totalDays.toLocaleString("ro-RO")} zile</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">Inclusiv Capetele</div>
+              <div class="stat-tile-val">${s.inclusiveDays.toLocaleString("ro-RO")} zile</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">Ani, Luni, Zile</div>
+              <div class="stat-tile-val" style="font-size: 1.02rem;">${s.years}a ${s.months}l ${s.days}z</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">Săptămâni</div>
+              <div class="stat-tile-val">${s.weeks.toLocaleString("ro-RO")} săpt.</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">Ani Bisecți</div>
+              <div class="stat-tile-val">${s.leapCount} (${s.leapCount} zile+)</div>
+            </div>
+          `;
+        }
+
+        const chipsContainer = document.getElementById("schemaChipsContainer");
+        if (chipsContainer) {
+          chipsContainer.innerHTML = s.schemaNums.map((n) => `<span class="num-chip">${n}</span>`).join("");
+        }
+
+        renderBirthdaysList();
+        buildAllVariantsCache();
+        renderGamesSection();
+        renderStatsWindow();
+        renderSavedTickets();
+      }
+
+      function populateDropdowns() {
+        const vegasSel = document.getElementById("vegasGameSelect");
+        const statsSel = document.getElementById("statsGameSelect");
+        const optionsHtml = GAMES_CONFIG.map(
+          (g) => `<option value="${g.id}">${g.flag} ${g.name}</option>`
+        ).join("");
+        if (vegasSel) {
+          vegasSel.innerHTML = optionsHtml;
+          vegasSel.value = "uk-euromillions";
+        }
+        if (statsSel) statsSel.innerHTML = optionsHtml;
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => setActiveView(tab.dataset.view));
+        });
+
+        const themeBtn = document.getElementById("themeMenuBtn");
+        const themeDropdown = document.getElementById("themeDropdown");
+        themeBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          themeDropdown.classList.toggle("open");
+        });
+        document.addEventListener("click", (e) => {
+          if (!themeDropdown.contains(e.target) && e.target !== themeBtn) {
+            themeDropdown.classList.remove("open");
+          }
+        });
+        document.querySelectorAll(".theme-option").forEach((opt) => {
+          opt.addEventListener("click", () => {
+            applyTheme(opt.dataset.theme);
+            themeDropdown.classList.remove("open");
+            showToast("🎨 Tema de culoare a fost schimbată!");
+          });
+        });
+        document.getElementById("customBgPicker").addEventListener("input", (e) => {
+          applyTheme("custom", e.target.value);
+        });
+
+        const soundBtn = document.getElementById("soundToggleBtn");
+        soundBtn.addEventListener("click", () => {
+          appState.soundEnabled = !appState.soundEnabled;
+          saveState();
+          soundBtn.textContent = appState.soundEnabled ? "🔊 Sunet ON" : "🔇 Sunet OFF";
+          showToast(appState.soundEnabled ? "🔊 Sunetul a fost activat." : "🔇 Sunetul a fost oprit.");
+        });
+
+        const settingsModal = document.getElementById("settingsModal");
+        const guideModal = document.getElementById("guideModal");
+
+        document.getElementById("openSettingsBtn").addEventListener("click", () => {
+          renderWindowManagerModal();
+          settingsModal.classList.add("open");
+        });
+        document.getElementById("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+        document.getElementById("doneSettingsBtn").addEventListener("click", () => settingsModal.classList.remove("open"));
+        document.getElementById("factoryResetBtn").addEventListener("click", factoryResetApp);
+
+        document.getElementById("openGuideBtn").addEventListener("click", () => guideModal.classList.add("open"));
+        document.getElementById("closeGuideBtn").addEventListener("click", () => guideModal.classList.remove("open"));
+        document.getElementById("doneGuideBtn").addEventListener("click", () => guideModal.classList.remove("open"));
+
+        settingsModal.addEventListener("click", (e) => {
+          const toggleBtn = e.target.closest("[data-toggle-win]");
+          if (toggleBtn) {
+            const winId = toggleBtn.dataset.toggleWin;
+            const idx = appState.closedWindows.indexOf(winId);
+            if (idx >= 0) {
+              appState.closedWindows.splice(idx, 1);
+            } else {
+              appState.closedWindows.push(winId);
+            }
+            saveState();
+            setActiveView(appState.activeView);
+            renderWindowManagerModal();
+          }
+        });
+
+        document.getElementById("copyNotionAllBtn").addEventListener("click", () => {
+          copyTextSafe(buildNotionMarkdown());
+        });
+
+        document.getElementById("vegasGameSelect").addEventListener("change", () => {
+          renderVegasDrumsInitial();
+        });
+        document.getElementById("vegasSourceSelect").addEventListener("change", (e) => {
+          const val = e.target.value;
+          document.querySelectorAll("[data-vegas-src]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.vegasSrc === val);
+          });
+          renderVegasDrumsInitial();
+        });
+        document.getElementById("vegasMode6Btn").addEventListener("click", () => {
+          const sel = document.getElementById("vegasGameSelect");
+          sel.value = sel.value === "uk-lotto" ? "ro-649" : "uk-lotto";
+          renderVegasDrumsInitial();
+          showToast(`🎰 Mod 6 Numere: ${sel.options[sel.selectedIndex].text}`);
+        });
+        document.getElementById("vegasMode7Btn").addEventListener("click", () => {
+          const sel = document.getElementById("vegasGameSelect");
+          sel.value = sel.value === "uk-euromillions" ? "ro-eurojackpot" : "uk-euromillions";
+          renderVegasDrumsInitial();
+          showToast(`🎰 Mod 7 Numere: ${sel.options[sel.selectedIndex].text}`);
+        });
+        document.querySelectorAll("[data-vegas-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const srcVal = btn.dataset.vegasSrc;
+            const srcSel = document.getElementById("vegasSourceSelect");
+            srcSel.value = srcVal;
+            document.querySelectorAll("[data-vegas-src]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderVegasDrumsInitial();
+          });
+        });
+
+        document.getElementById("vegasCoinSlot").addEventListener("click", insertVegasCoin);
+        document.getElementById("vegasLeverTrack").addEventListener("click", pullVegasLeverAndSpin);
+        document.getElementById("vegasSpinBtn").addEventListener("click", pullVegasLeverAndSpin);
+
+        document.getElementById("vegasCopyBtn").addEventListener("click", () => {
+          if (!vegasLastResult) return;
+          const game = GAMES_CONFIG.find((g) => g.id === vegasLastResult.gameId) || GAMES_CONFIG[1];
+          copyTextSafe(formatTicketShareText(game, vegasLastResult.main, vegasLastResult.bonus));
+        });
+
+        document.getElementById("vegasWhatsappBtn").addEventListener("click", () => {
+          if (!vegasLastResult) return;
+          const game = GAMES_CONFIG.find((g) => g.id === vegasLastResult.gameId) || GAMES_CONFIG[1];
+          shareWhatsApp(formatTicketShareText(game, vegasLastResult.main, vegasLastResult.bonus));
+        });
+
+        document.getElementById("vegasShareBtn").addEventListener("click", () => {
+          if (!vegasLastResult) return;
+          const game = GAMES_CONFIG.find((g) => g.id === vegasLastResult.gameId) || GAMES_CONFIG[1];
+          shareNativeOrFallback(formatTicketShareText(game, vegasLastResult.main, vegasLastResult.bonus));
+        });
+
+        document.getElementById("vegasSaveBtn").addEventListener("click", () => {
+          if (!vegasLastResult) return;
+          const game = GAMES_CONFIG.find((g) => g.id === vegasLastResult.gameId) || GAMES_CONFIG[1];
+          appState.savedTickets.unshift({
+            gameName: `${game.flag} ${game.name} (Las Vegas)`,
+            main: vegasLastResult.main,
+            bonus: vegasLastResult.bonus,
+            bonusLabel: game.bonusLabel,
+            dateStr: new Date().toLocaleString("ro-RO")
+          });
+          saveState();
+          renderSavedTickets();
+          showToast("⭐ Biletul din Las Vegas a fost salvat!");
+        });
+
+        const endDateInput = document.getElementById("endDateInput");
+        endDateInput.addEventListener("change", () => {
+          recalculateAll();
+          renderVegasDrumsInitial();
+        });
+        document.getElementById("btnTodayLive").addEventListener("click", () => {
+          endDateInput.value = formatISODate(new Date());
+          recalculateAll();
+          renderVegasDrumsInitial();
+          showToast("⚡ Actualizat la data de azi (Live)!");
+        });
+        document.getElementById("btnPlus1Day").addEventListener("click", () => {
+          const d = new Date(endDateInput.value || new Date());
+          d.setDate(d.getDate() + 1);
+          endDateInput.value = formatISODate(d);
+          recalculateAll();
+          renderVegasDrumsInitial();
+        });
+        document.getElementById("btnPlus7Days").addEventListener("click", () => {
+          const d = new Date(endDateInput.value || new Date());
+          d.setDate(d.getDate() + 7);
+          endDateInput.value = formatISODate(d);
+          recalculateAll();
+          renderVegasDrumsInitial();
+        });
+        document.getElementById("btnNextDraw").addEventListener("click", () => {
+          const d = new Date(endDateInput.value || new Date());
+          const targetDays = appState.activeView === "ro" ? [0, 4] : [2, 3, 5, 6];
+          for (let i = 1; i <= 7; i++) {
+            d.setDate(d.getDate() + 1);
+            if (targetDays.includes(d.getDay())) break;
+          }
+          endDateInput.value = formatISODate(d);
+          recalculateAll();
+          renderVegasDrumsInitial();
+          showToast("🎯 Sărit la următoarea zi de extragere!");
+        });
+
+        document.getElementById("addPersonBtn").addEventListener("click", () => {
+          const nameInput = document.getElementById("personNameInput");
+          const dateInput = document.getElementById("personDateInput");
+          const name = nameInput.value.trim();
+          const date = dateInput.value;
+          if (!name || !date) {
+            showToast("⚠️ Completează numele și data nașterii!");
+            return;
+          }
+          appState.birthdays.push({
+            id: "p_" + Date.now(),
+            name,
+            date,
+            active: true
+          });
+          nameInput.value = "";
+          dateInput.value = "";
+          saveState();
+          recalculateAll();
+          showToast(`🎂 ${name} a fost adăugat în schemă!`);
+        });
+
+        document.getElementById("birthdaysListContainer").addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-del-person]");
+          if (delBtn) {
+            const id = delBtn.dataset.delPerson;
+            appState.birthdays = appState.birthdays.filter((p) => p.id !== id);
+            saveState();
+            recalculateAll();
+            return;
+          }
+          const chk = e.target.closest("[data-toggle-person]");
+          if (chk) {
+            const id = chk.dataset.togglePerson;
+            const person = appState.birthdays.find((p) => p.id === id);
+            if (person) {
+              person.active = chk.checked;
+              saveState();
+              recalculateAll();
+            }
+          }
+        });
+
+        document.getElementById("globalStrategySelect").addEventListener("change", () => {
+          buildAllVariantsCache();
+          renderGamesSection();
+        });
+        document.getElementById("regenerateAllGamesBtn").addEventListener("click", () => {
+          buildAllVariantsCache();
+          renderGamesSection();
+          showToast("🔄 Toate variantele au fost regenerate!");
+        });
+
+        document.getElementById("gamesGridContainer").addEventListener("click", (e) => {
+          const ball = e.target.closest("[data-toggle-ball]");
+          if (ball) {
+            ball.classList.toggle("checked");
+            return;
+          }
+          const addVarBtn = e.target.closest("[data-add-variant]");
+          if (addVarBtn) {
+            const gId = addVarBtn.dataset.addVariant;
+            const game = GAMES_CONFIG.find((g) => g.id === gId);
+            const strategy = document.getElementById("globalStrategySelect").value;
+            if (game) {
+              generatedVariantsCache[gId].push(generateTicketForGame(game, strategy));
+              renderGamesSection();
+            }
+            return;
+          }
+          const saveBtn = e.target.closest("[data-save-ticket]");
+          if (saveBtn) {
+            const [gId, vIdxStr] = saveBtn.dataset.saveTicket.split(":");
+            const game = GAMES_CONFIG.find((g) => g.id === gId);
+            const variant = (generatedVariantsCache[gId] || [])[Number(vIdxStr)];
+            if (game && variant) {
+              appState.savedTickets.unshift({
+                gameName: `${game.flag} ${game.name}`,
+                main: variant.main,
+                bonus: variant.bonus,
+                bonusLabel: game.bonusLabel,
+                dateStr: new Date().toLocaleString("ro-RO")
+              });
+              saveState();
+              renderSavedTickets();
+              showToast("⭐ Bilet salvat!");
+            }
+            return;
+          }
+          const copyBtn = e.target.closest("[data-copy-text]");
+          if (copyBtn) {
+            copyTextSafe(decodeURIComponent(copyBtn.dataset.copyText));
+            return;
+          }
+          const waBtn = e.target.closest("[data-wa-text]");
+          if (waBtn) {
+            shareWhatsApp(decodeURIComponent(waBtn.dataset.waText));
+          }
+        });
+
+        document.getElementById("statsGameSelect").addEventListener("change", renderStatsWindow);
+        document.getElementById("simulateLiveFetchBtn").addEventListener("click", () => {
+          const gId = document.getElementById("statsGameSelect").value;
+          const game = GAMES_CONFIG.find((g) => g.id === gId);
+          if (!game) return;
+          const freshDraw = pickUniqueNumbers(game.mainCount, game.mainMax, []);
+          if (!appState.customDraws[gId]) appState.customDraws[gId] = [];
+          appState.customDraws[gId].unshift(freshDraw);
+          saveState();
+          renderStatsWindow();
+          showToast(`🌐 Ultima extragere sincronizată: ${freshDraw.join(" - ")}`);
+        });
+
+        document.getElementById("importDrawsBtn").addEventListener("click", () => {
+          const gId = document.getElementById("statsGameSelect").value;
+          const game = GAMES_CONFIG.find((g) => g.id === gId);
+          const ta = document.getElementById("importDrawsTextarea");
+          if (!game || !ta.value.trim()) {
+            showToast("⚠️ Lipește mai întâi cel puțin un rând cu numere!");
+            return;
+          }
+          const lines = ta.value.trim().split(/\r?\n/);
+          let addedCount = 0;
+          if (!appState.customDraws[gId]) appState.customDraws[gId] = [];
+
+          lines.forEach((line) => {
+            const nums = (line.match(/\d+/g) || [])
+              .map(Number)
+              .filter((n) => n >= 1 && n <= game.mainMax);
+            const uniqueNums = Array.from(new Set(nums)).slice(0, game.mainCount);
+            if (uniqueNums.length === game.mainCount) {
+              appState.customDraws[gId].unshift(uniqueNums.sort((a, b) => a - b));
+              addedCount++;
+            }
+          });
+
+          if (addedCount > 0) {
+            ta.value = "";
+            saveState();
+            renderStatsWindow();
+            showToast(`✅ ${addedCount} extrageri adăugate în analiza statistică!`);
+          } else {
+            showToast(`⚠️ Nu s-au găsit rânduri valide cu ${game.mainCount} numere (1–${game.mainMax}).`);
+          }
+        });
+
+        document.getElementById("clearCustomDrawsBtn").addEventListener("click", () => {
+          const gId = document.getElementById("statsGameSelect").value;
+          delete appState.customDraws[gId];
+          saveState();
+          renderStatsWindow();
+          showToast("🗑️ Istoricul adăugat manual a fost resetat.");
+        });
+
+        document.getElementById("clearSavedTicketsBtn").addEventListener("click", () => {
+          appState.savedTickets = [];
+          saveState();
+          renderSavedTickets();
+          showToast("🗑️ Toate biletele salvate au fost șterse.");
+        });
+
+        document.getElementById("savedTicketsContainer").addEventListener("click", (e) => {
+          const delBtn = e.target.closest("[data-del-saved]");
+          if (delBtn) {
+            appState.savedTickets.splice(Number(delBtn.dataset.delSaved), 1);
+            saveState();
+            renderSavedTickets();
+            return;
+          }
+          const copyBtn = e.target.closest("[data-copy-text]");
+          if (copyBtn) {
+            copyTextSafe(decodeURIComponent(copyBtn.dataset.copyText));
+            return;
+          }
+          const waBtn = e.target.closest("[data-wa-text]");
+          if (waBtn) {
+            shareWhatsApp(decodeURIComponent(waBtn.dataset.waText));
+          }
+        });
+      }
+
+      /* =========================================================================
+         14. SYNCHRONOUS BOOTSTRAP ON LOAD
+         ========================================================================= */
+      function bootstrapStudioApp() {
+        loadState();
+        applyTheme(appState.theme || "indigo", appState.customBg);
+        document.getElementById("soundToggleBtn").textContent = appState.soundEnabled ? "🔊 Sunet ON" : "🔇 Sunet OFF";
+
+        populateDropdowns();
+        const endDateInput = document.getElementById("endDateInput");
+        if (endDateInput && !endDateInput.value) {
+          endDateInput.value = formatISODate(new Date());
+        }
+
+        bindEvents();
+        initWindowDragAndDrop();
+        renderVegasDrumsInitial();
+        recalculateAll();
+        setActiveView(appState.activeView || "vegas");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootstrapStudioApp);
+      } else {
+        bootstrapStudioApp();
+      }
+    })();
+  </script>
+</body>
+</html>
